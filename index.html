@@ -2,11 +2,29 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="img2threejs 将一张参考图重建为可编辑的程序化 Three.js 模型：纯代码几何、质量门控、动画就绪，并刻意做到省 token。" />
-    <meta name="theme-color" content="#111110" />
-    <title>img2threejs — 从单张照片到可编辑的程序化 Three.js 模型</title>
+    <meta name="description" content="img2threejs 将一张参考图重建为可编辑的程序化 Three.js 模型：纯代码几何、渲染前质量门控、动画就绪，并刻意做到省 token。" />
+    <meta name="theme-color" content="#12110f" />
+    <title>img2threejs — 从一张照片到可编辑的程序化 Three.js 模型</title>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        try {
+          var stored = localStorage.getItem('img2threejs-theme')
+          var theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          root.dataset.theme = theme
+          root.style.colorScheme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f2ece1' : '#12110f')
+        } catch (error) {
+          root.dataset.theme = 'dark'
+          root.style.colorScheme = 'dark'
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>

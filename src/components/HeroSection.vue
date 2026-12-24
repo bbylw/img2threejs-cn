@@ -1,49 +1,67 @@
 <script setup>
+import HeroCanvas from './HeroCanvas.vue'
 </script>
 
 <template>
-  <section class="hero">
-    <div class="hero-content">
-      <div class="hero-badge">v2.5.0 当前版本</div>
-      <h1>从一张照片到<br><span class="highlight">可编辑的 Three.js</span> 模型</h1>
-      <p class="hero-desc">将参考图中的物体，以纯代码、程序化的方式重建为可编辑的 Three.js 模型。形状与材质可以逐部件在代码中精修，不需要网格供应商；结果经过质量门控、可直接用于动画，并刻意做到省 token。需要快速带纹理的 GLB 草稿时，也可以选用 Hyper3D 或 Tripo，两者均为可选。</p>
-      <div class="hero-actions">
-        <a href="#quickstart" class="btn-primary">快速开始</a>
-        <a href="https://img2threejs.io/" class="btn-secondary" target="_blank" rel="noopener">在线演示画廊</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-canvas">
-        <div class="hero-canvas-inner">
-          <div class="wireframe-cube">
-            <div class="face"></div>
-            <div class="face"></div>
-            <div class="face"></div>
-            <div class="face"></div>
-            <div class="face"></div>
-            <div class="face"></div>
-          </div>
+  <section id="top" class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy reveal">
+        <p class="hero-kicker">
+          <span class="pulse-dot"></span>
+          v2.5.0 / PROCEDURAL 3D
+        </p>
+        <h1 class="hero-title">
+          从一张照片，<br />
+          雕刻出<br />
+          <em>可编辑的模型</em>。
+        </h1>
+        <p class="hero-lede">
+          把参考图里的物体重建为纯代码、程序化的 Three.js。形状与材质逐部件可改，经过渲染前的几何门控与视觉评审，可直接用于动画，并刻意做到省 token。需要快速带纹理的 GLB 草稿时，再选用 Hyper3D 或 Tripo。
+        </p>
+        <div class="hero-actions">
+          <a href="#quickstart" class="btn btn-primary">快速开始</a>
+          <a href="https://img2threejs.io/" class="btn" target="_blank" rel="noopener">在线画廊</a>
         </div>
-        <div class="grid-floor"></div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-value">0</span>
-            <span class="stat-label">核心依赖</span>
+        <dl class="hero-specs">
+          <div class="spec">
+            <dt class="spec-label">核心依赖</dt>
+            <dd class="spec-value">0</dd>
           </div>
-          <div class="stat-item">
-            <span class="stat-value">8</span>
-            <span class="stat-label">构建阶段</span>
+          <div class="spec">
+            <dt class="spec-label">构建阶段</dt>
+            <dd class="spec-value">8</dd>
           </div>
-          <div class="stat-item">
-            <span class="stat-value">~80k+</span>
-            <span class="stat-label">Token / 物体</span>
+          <div class="spec">
+            <dt class="spec-label">Token / 物体</dt>
+            <dd class="spec-value">~80k+</dd>
           </div>
-          <div class="stat-item">
-            <span class="stat-value">TS</span>
-            <span class="stat-label">输出格式</span>
+          <div class="spec">
+            <dt class="spec-label">输出格式</dt>
+            <dd class="spec-value">TS</dd>
           </div>
-        </div>
+        </dl>
       </div>
+
+      <figure class="viewport reveal">
+        <div class="viewport-top">
+          <span>SCULPT / LIVE</span>
+          <span>THREE.JS</span>
+        </div>
+        <div class="viewport-stage">
+          <HeroCanvas />
+          <span class="hud-corner tl"></span>
+          <span class="hud-corner tr"></span>
+          <span class="hud-corner bl"></span>
+          <span class="hud-corner br"></span>
+          <span class="hud-label hud-a">PASS 04 / FORM</span>
+          <span class="hud-label hud-b">MOVE TO ORBIT</span>
+          <span class="hud-live"><i></i> LIVE</span>
+        </div>
+        <figcaption class="viewport-foot">
+          <span>WIREFRAME / PROCEDURAL</span>
+          <span>v2.5.0</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 </template>
