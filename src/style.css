@@ -14,9 +14,9 @@
   --green: #788c5d;
   --blue: #6a9bcc;
   --red: #c47a6c;
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-body: 'Noto Sans SC', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -535,7 +535,12 @@ body::before {
 
 .demo-thumb {
   aspect-ratio: 16/10;
-  background: var(--bg-tertiary);
+  background:
+    linear-gradient(rgba(217, 151, 90, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 151, 90, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 30% 20%, rgba(217, 151, 90, 0.14), transparent 60%),
+    var(--bg-tertiary);
+  background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -543,11 +548,22 @@ body::before {
   overflow: hidden;
 }
 
-.demo-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.demo-thumb-index {
+  font-family: var(--font-mono);
+  font-size: 3.2rem;
+  font-weight: 500;
+  color: rgba(217, 151, 90, 0.55);
+  letter-spacing: 0.08em;
+}
+
+.demo-thumb-tag {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
 }
 
 .demo-info {
@@ -581,6 +597,20 @@ body::before {
 }
 
 .demo-links a:hover { opacity: 0.7; }
+
+.demos-more {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.demos-more a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-accent);
+}
+
+.demos-more a:hover { opacity: 0.7; }
 
 /* Token Cost */
 .cost-section { background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }

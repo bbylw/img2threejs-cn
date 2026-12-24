@@ -1,4 +1,12 @@
 <script setup>
+const demos = [
+  { name: 'Sony WF-1000XM3 耳机 + 充电盒', meta: '硬表面物体 / 耳机', slug: 'sony-wf1000xm3', tag: 'SONY / HARD SURFACE' },
+  { name: '哆啦 A 梦之家', meta: '等距微缩场景', slug: 'doraemon-house', tag: 'DORAEMON / DIORAMA' },
+  { name: 'Girl Character', meta: '角色 / 绑定与材质', slug: 'girl-character', tag: 'CHARACTER / RIGGED' },
+  { name: 'Warrior', meta: '角色 / 硬表面混合', slug: 'warrior', tag: 'CHARACTER / HYBRID' },
+  { name: 'AWP Medusa v2', meta: 'CS2 武器皮肤', slug: 'awp-medusa-v2', tag: 'CS2 / WEAPON' },
+  { name: 'BMX Endurance', meta: '硬表面物体 / 载具', slug: 'bmx-endurance', tag: 'BMX / HARD SURFACE' },
+]
 </script>
 
 <template>
@@ -9,72 +17,26 @@
       <p class="section-subtitle">完全由基础几何体、程序化着色器和生成的几何结构构建。在你的浏览器中实时运行 —— 没有网格文件，无需下载。</p>
     </div>
     <div class="demos-grid">
-      <div class="demo-card reveal">
-        <div class="demo-thumb"><img src="https://raw.githubusercontent.com/img2threejs/img2threejs/main/assets/sony-wf1000xm3.gif" alt="Sony WF-1000XM3 演示"></div>
-        <div class="demo-info">
-          <h4>Sony WF-1000XM3 耳机</h4>
-          <p>硬表面物体 / 耳机 + 充电盒</p>
-          <div class="demo-links">
-            <a href="https://img2threejs-showcase.pages.dev/#/demo/sony-wf1000xm3" target="_blank">在线查看 &rarr;</a>
-            <a href="https://github.com/img2threejs/img2threejs-showcase/blob/main/src/demos/sony-wf1000xm3/createSonyWf1000xm3Model.ts" target="_blank">源码</a>
-          </div>
+      <div v-for="(demo, index) in demos" :key="demo.slug" class="demo-card reveal">
+        <div class="demo-thumb" aria-hidden="true">
+          <span class="demo-thumb-index">{{ String(index + 1).padStart(2, '0') }}</span>
+          <span class="demo-thumb-tag">{{ demo.tag }}</span>
         </div>
-      </div>
-      <div class="demo-card reveal">
-        <div class="demo-thumb"><img src="https://raw.githubusercontent.com/img2threejs/img2threejs/main/assets/issaca-shotgun.gif" alt="ISSACA 霰弹枪演示"></div>
         <div class="demo-info">
-          <h4>ISSACA 12 号口径霰弹枪</h4>
-          <p>硬表面物体 / 武器</p>
+          <h4>{{ demo.name }}</h4>
+          <p>{{ demo.meta }}</p>
           <div class="demo-links">
-            <a href="https://img2threejs-showcase.pages.dev/#/demo/issaca-shotgun" target="_blank">在线查看 &rarr;</a>
-            <a href="https://github.com/img2threejs/img2threejs-showcase/blob/main/src/demos/issaca-shotgun/createIssacaShotgunModel.ts" target="_blank">源码</a>
-          </div>
-        </div>
-      </div>
-      <div class="demo-card reveal">
-        <div class="demo-thumb"><img src="https://raw.githubusercontent.com/img2threejs/img2threejs/main/assets/gerber-knife.gif" alt="Gerber 伞绳刀演示"></div>
-        <div class="demo-info">
-          <h4>Gerber 伞绳刀</h4>
-          <p>硬表面物体 / 刀具</p>
-          <div class="demo-links">
-            <a href="https://img2threejs-showcase.pages.dev/#/demo/gerber-knife" target="_blank">在线查看 &rarr;</a>
-            <a href="https://github.com/img2threejs/img2threejs-showcase/blob/main/src/demos/gerber-knife/createGerberKnifeModel.ts" target="_blank">源码</a>
-          </div>
-        </div>
-      </div>
-      <div class="demo-card reveal">
-        <div class="demo-thumb"><img src="https://raw.githubusercontent.com/img2threejs/img2threejs/main/assets/doraemon-house.gif" alt="哆啦A梦之家演示"></div>
-        <div class="demo-info">
-          <h4>哆啦 A 梦之家</h4>
-          <p>等距微缩场景</p>
-          <div class="demo-links">
-            <a href="https://img2threejs-showcase.pages.dev/#/demo/doraemon-house" target="_blank">在线查看 &rarr;</a>
-            <a href="https://github.com/img2threejs/img2threejs-showcase/blob/main/src/demos/doraemon-house/createDoraemonHouseModel.ts" target="_blank">源码</a>
-          </div>
-        </div>
-      </div>
-      <div class="demo-card reveal">
-        <div class="demo-thumb"><img src="https://raw.githubusercontent.com/img2threejs/img2threejs/main/assets/warhauler.gif" alt="战列运输车演示"></div>
-        <div class="demo-info">
-          <h4>战列运输车 "SECTOR 07"</h4>
-          <p>硬表面物体 / 载具</p>
-          <div class="demo-links">
-            <a href="https://img2threejs-showcase.pages.dev/#/demo/warhauler" target="_blank">在线查看 &rarr;</a>
-            <a href="https://github.com/img2threejs/img2threejs-showcase/blob/main/src/demos/warhauler/createWarHaulerModel.ts" target="_blank">源码</a>
-          </div>
-        </div>
-      </div>
-      <div class="demo-card reveal">
-        <div class="demo-thumb"><img src="https://raw.githubusercontent.com/img2threejs/img2threejs/main/assets/crown-chest.gif" alt="加冕宝箱演示"></div>
-        <div class="demo-info">
-          <h4>加冕宝箱</h4>
-          <p>硬表面物体 / 游戏道具</p>
-          <div class="demo-links">
-            <a href="https://img2threejs-showcase.pages.dev/#/demo/crown-chest" target="_blank">在线查看 &rarr;</a>
-            <a href="https://github.com/img2threejs/img2threejs-showcase/blob/main/src/demos/crown-chest/createCrownChestModel.ts" target="_blank">源码</a>
+            <a :href="`https://img2threejs.io/#/x/${demo.slug}`" target="_blank" rel="noopener">在画廊中查看</a>
           </div>
         </div>
       </div>
     </div>
+    <p class="demos-more reveal">
+      画廊源码位于
+      <a href="https://github.com/img2threejs/img2threejs-showcase" target="_blank" rel="noopener">img2threejs-showcase</a>，
+      也可以直接打开
+      <a href="https://playground.img2threejs.io/" target="_blank" rel="noopener">Playground</a>
+      试跑自己的参考图（需要登录）。
+    </p>
   </section>
 </template>
