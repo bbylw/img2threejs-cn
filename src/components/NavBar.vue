@@ -52,9 +52,17 @@ function onKeydown(event) {
   if (event.key === 'Escape' && open.value) closeMenu()
 }
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
+function onResize() {
+  if (window.innerWidth > 900 && open.value) closeMenu()
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  window.addEventListener('resize', onResize)
+})
 onUnmounted(() => {
   window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('resize', onResize)
   document.body.classList.remove('menu-open')
   document.querySelector('main')?.removeAttribute('inert')
   document.querySelector('footer.footer')?.removeAttribute('inert')
