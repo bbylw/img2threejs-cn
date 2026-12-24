@@ -170,7 +170,7 @@ agent 会校验图像、撰写评估与规格、逐阶段生成工厂，并评�
 ### 选择工作流
 
 - **原生程序化 Three.js** —— 请求可编辑代码、程序化几何或不使用网格供应商，即使已经配置生成器也会选择这条工作流。你可以对照照片精修单个部件，并用 [Blender 形状工作台](https://github.com/img2threejs/img2threejs/blob/main/grimoire/build/detail_construction.md#optional-blender-shape-bench-evaluate-and-transfer-a-section)测量复杂截面。
-- **Hyper3D（可选）** —— 在 [Hyper3D Rodin](#hyper3d) 中生成模型并导出 GLB。角色项目可以把该文件当作[测量参考](#用于-glb-参考路线的可复制提示词)。
+- **Hyper3D（可选）** —— 在 [Hyper3D](https://hyper3d.ai/) 中生成模型并导出 GLB。角色项目可以把该文件当作[测量参考](#用于-glb-参考路线的可复制提示词)。
 - **Tripo（可选）** —— 内置带纹理工作流使用 Tripo MCP，每次生成都会消耗积分。生成前确认成本，然后用 Blender 的 `bpy` 检查并渲染模型。分享图片评审前先[授权宿主模型](https://github.com/img2threejs/img2threejs/blob/main/docs/TEXTURED.md#host-model-review-default)。参见[带纹理 GLB 指南](https://github.com/img2threejs/img2threejs/blob/main/docs/TEXTURED.md)。
 
 如果你不指定，img2threejs 会在已配置生成器时选择带纹理 GLB，否则选择程序化 Three.js。配置生成器并不授权付费调用。

@@ -60,7 +60,7 @@
       <div class="cost-card reveal">
         <div class="cost-num">~150k-350k</div>
         <h4>角色重建成本</h4>
-        <p>角色需要更多评审循环，加上关键点、投影与绑定门控。v1.5 的解析式蒙皮与绑定检查都会增加检查步骤。</p>
+        <p>角色需要更多评审循环，加上关键点、投影与绑定门控。v1.5 的测地线蒙皮与绑定检查都会增加检查步骤。</p>
       </div>
       <div class="cost-card reveal">
         <div class="cost-num">~10k-20k</div>

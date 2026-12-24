@@ -27,7 +27,7 @@
       </div>
       <div class="cost-card reveal">
         <h4>插件领域</h4>
-        <p>plugin-cs2、plugin-character、plugin-environment、hello-cube 与 img2glb 通过 img2 harness 安装。插件只抬高质量下限；请求的领域缺失时直接失败，不会静默退回通用流程。</p>
+        <p>plugin-cs2、plugin-character、hello-cube 与 img2glb 通过 img2 harness 安装，plugin-environment 需要获得授权的 GitHub 访问。插件只抬高质量下限；请求的领域缺失时直接失败，不会静默退回通用流程。</p>
       </div>
       <div class="cost-card reveal">
         <h4>坦诚的局限</h4>

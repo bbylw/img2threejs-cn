@@ -35,8 +35,8 @@
             <span class="stat-label">构建阶段</span>
           </div>
           <div class="stat-item">
-            <span class="stat-value">~80k</span>
-            <span class="stat-label">Token / 物体起</span>
+            <span class="stat-value">~80k+</span>
+            <span class="stat-label">Token / 物体</span>
           </div>
           <div class="stat-item">
             <span class="stat-value">TS</span>
